@@ -118,7 +118,7 @@ BigQuery (query in place) → 2 table builds → 13 analysis files → Power BI 
 
 - **SQL:** [`/sql`](sql/): two table builds and thirteen analysis files, each with its results and what they show
 - **Dashboard:** [`.pbix`](dashboard/ga4_funnel_analysis.pbix) · [PDF export](dashboard/ga4_funnel_analysis.pdf)
-- **Presentation:** [`GA4_Funnel_Analysis.pptx`](presentation/GA4_Funnel_Analysis.pptx)
+- **Presentation:** [`GA4_Funnel_Analysis.pptx`](GA4_Funnel_Analysis.pptx)
 
 ---
 
