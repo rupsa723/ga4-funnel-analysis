@@ -15,8 +15,7 @@ a 4.3 million-row BigQuery export to a four-page Power BI dashboard.
 
 ![Power BI Dashboard](assets/dashboard-1.png)
 
-> *Four pages, 60 DAX measures: funnel, channels, visitors and landing pages,
-> products.*
+> *Four pages: funnel, channels, visitors and landing pages, products.*
 
 ---
 
@@ -92,7 +91,7 @@ store refers to itself, why shipping-stage sessions stop), the finding says so.
 
 **SQL (BigQuery)**: `UNNEST` on nested event parameters and item arrays, `ARRAY_AGG ... IGNORE NULLS` for session attribution, window functions with `QUALIFY`, `GROUP BY ROLLUP`, persistent UDFs, conditional aggregation across 17 event types
 
-**Power BI / DAX**: star model with disconnected stage tables, `SWITCH` over `SELECTEDVALUE`, `CALCULATE` with `KEEPFILTERS` and `REMOVEFILTERS`, two periods compared on one visual, 60 measures
+**Power BI / DAX**: star model with disconnected stage tables, `SWITCH` over `SELECTEDVALUE`, `CALCULATE` with `KEEPFILTERS` and `REMOVEFILTERS`, two periods compared on one visual
 
 **Analytics judgement**: ranking funnel steps by orders gained rather than by drop-off size, tracing a channel back to its sources, and reporting data defects instead of hiding them
 
