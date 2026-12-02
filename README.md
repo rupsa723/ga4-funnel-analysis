@@ -11,7 +11,7 @@ a 4.3 million-row BigQuery export to a four-page Power BI dashboard.
 
 ---
 
-## 🖥️ Dashboard Preview
+## 🖥️ Dashboard Preview 
 
 ![Power BI Dashboard](assets/dashboard-1.png)
 
