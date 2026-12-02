@@ -32,11 +32,12 @@ would gain from a one-point improvement.
 
 ## 💡 Headline Insights
 
-- **Four in five sessions never see a product.** 283,109 sessions (78.6%) end
-  without a product view, the largest loss in the funnel. Once a session starts
+- **Nearly four in five sessions never see a product.** 283,109 sessions
+  (78.6%) end without a product view, the largest loss in sessions. Once a session starts
   checkout, 43.6% go on to order.
-- **Product views are the most valuable fix.** One more point of sessions
-  reaching View Item is worth about **216 orders**, against 144 at Add to Cart.
+- **Product views are the most valuable fix.** One more point of conversion
+  into View Item is worth about **216 orders** at current order rates, against
+  144 at Add to Cart.
   From 26 November, when add_to_cart is recorded every day, the order holds
   (169 and 105).
 - **A third of revenue is credited to Self-Referral.** 92% of those sessions
@@ -53,7 +54,7 @@ would gain from a one-point improvement.
 
 ---
 
-## ⚠️ Five Data Defects Found
+## ⚠️ Six Data Defects Found
 
 | Defect | What the data shows |
 |---|---|
@@ -62,9 +63,14 @@ would gain from a one-point improvement.
 | `add_to_cart` missing in November | Zero on 18 days (2–15 and 21–24 Nov); clean from 26 Nov |
 | `session_engaged` stored two ways | 6–9% of events carry it as an integer instead of text |
 | Unstable item categories | 140 of 396 products appear under more than one category; $24,713 sits in categories that name nothing |
+| Repeated purchase events | 326 transaction IDs fire more than once, adding about $22,700 (6.3%) to revenue. Removing them moves no channel share by more than 0.4 points, so figures are reported as recorded |
 
-Each one is documented with the query that found it in
-[`00_data_quality_checks.sql`](sql/00_data_quality_checks.sql).
+Each one is documented with the query that found it: revenue, add_to_cart,
+`session_engaged` and repeated purchases in
+[`00_data_quality_checks.sql`](sql/00_data_quality_checks.sql), the engaged
+flag in [`03_bounce_rate.sql`](sql/03_bounce_rate.sql), and categories in
+[`_build_2_items.sql`](sql/_build_2_items.sql) and
+[`09_product_analysis.sql`](sql/09_product_analysis.sql).
 
 ---
 
@@ -72,7 +78,7 @@ Each one is documented with the query that found it in
 
 **Validate first.** The sessions table is confirmed one row per session before any
 rate is computed. Session revenue and item revenue are built separately and agree
-to $55 on $362,165.
+to $55 on $362,165, and repeated purchase events are checked by transaction ID.
 
 **Check every event by day.** Counting each funnel event per day is what exposed
 the November add_to_cart gap, which is why cart-step figures are also given
@@ -91,7 +97,7 @@ store refers to itself, why shipping-stage sessions stop), the finding says so.
 
 **SQL (BigQuery)**: `UNNEST` on nested event parameters and item arrays, `ARRAY_AGG ... IGNORE NULLS` for session attribution, window functions with `QUALIFY`, `GROUP BY ROLLUP`, persistent UDFs, conditional aggregation across 17 event types
 
-**Power BI / DAX**: star model with disconnected stage tables, `SWITCH` over `SELECTEDVALUE`, `CALCULATE` with `KEEPFILTERS` and `REMOVEFILTERS`, two periods compared on one visual
+**Power BI / DAX**: a sessions table related to items, date and user tables, plus disconnected stage tables; `SWITCH` over `SELECTEDVALUE`, `CALCULATE` with `KEEPFILTERS` and `REMOVEFILTERS`, two periods compared on one visual
 
 **Analytics judgement**: ranking funnel steps by orders gained rather than by drop-off size, tracing a channel back to its sources, and reporting data defects instead of hiding them
 
@@ -104,7 +110,7 @@ BigQuery (query in place) → 2 table builds → 13 analysis files → Power BI 
 ```
 
 **Data:** `bigquery-public-data.ga4_obfuscated_sample_ecommerce` · 1 Nov 2020 – 31 Jan 2021 (92 days) · 4,295,584 events
-**Outputs:** `sessions` (360,129 rows), `items` (16,003 rows), 15 SQL files, `.pbix`, 12-slide deck
+**Outputs:** `sessions` (360,129 rows), `items` (16,003 rows), 15 SQL files, `.pbix`, 14-slide deck
 
 > **Notes:** GA4 `session_start` events carry no source, so channel comes from the
 > first non-null source in each session. Country appears unlinked to traffic
@@ -118,7 +124,7 @@ BigQuery (query in place) → 2 table builds → 13 analysis files → Power BI 
 
 - **SQL:** [`/sql`](sql/): two table builds and thirteen analysis files, each with its results and what they show
 - **Dashboard:** [`.pbix`](dashboard/ga4_funnel_analysis.pbix) · [PDF export](dashboard/ga4_funnel_analysis.pdf)
-- **Presentation:** [`GA4_Funnel_Analysis.pptx`](GA4_Funnel_Analysis.pptx)
+- **Presentation:** [`GA4_Funnel_Analysis.pptx`](presentation/GA4_Funnel_Analysis.pptx)
 
 ---
 
