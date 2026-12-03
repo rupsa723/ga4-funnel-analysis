@@ -26,7 +26,7 @@ The numbered files then run in order.
 | 01 | `01_funnel_analysis.sql` | Where does the funnel lose people? | 78.6% of sessions never view a product. One more point of conversion into View Item is worth 216 orders at current order rates, the most of any step |
 | 02 | `02_channel_attribution.sql` | Where does the traffic come from? | Self-Referral is the top revenue channel; 92% of its sessions come from the store's own two web addresses ($116,247) |
 | 03 | `03_bounce_rate.sql` | Does the traffic engage, and can bounce be trusted? | Flat across devices; the engaged flag changes on 29 December |
-| 04 | `04_bounce_rate_by_channel.sql` | Does traffic source explain bounce? | Bounce runs 25.05% to 44.24% across attributed channels (19 points), against 0.26 across devices |
+| 04 | `04_bounce_rate_by_channel.sql` | Does traffic source explain bounce? | Bounce runs 25.05% to 44.24% across attributed channels (19 points), against 0.26 across devices on GA4 bounce (0.28 at most across all three definitions) |
 | 05 | `05_monthly_trend.sql` | How does the picture move across the window? | December peaks at $160,525; January revenue is understated by a tracking defect |
 | 06 | `06_funnel_by_channel.sql` | Does channel explain where the funnel leaks? | At checkout to payment: 76–78% for Referral, Self-Referral and Obfuscated, 34–40% for Direct, Other and Google Paid |
 | 07 | `07_revenue_by_device.sql` | Does device explain anything? | Almost nothing: conversion within 0.09 points; tablet order value is lower ($63.29, 104 orders) |
