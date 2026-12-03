@@ -1,6 +1,6 @@
 # GA4 Digital Marketing Funnel Analysis
 
-**Where is the funnel leaking, and which channels actually drive revenue?**
+**Where is the funnel leaking, and which channels bring the revenue?**
 Three months of GA4 ecommerce data from the Google Merchandise Store, taken from
 a 4.3 million-row BigQuery export to a four-page Power BI dashboard.
 
@@ -11,7 +11,7 @@ a 4.3 million-row BigQuery export to a four-page Power BI dashboard.
 
 ---
 
-## 🖥️ Dashboard Preview 
+## 🖥️ Dashboard Preview
 
 ![Power BI Dashboard](assets/dashboard-1.png)
 
